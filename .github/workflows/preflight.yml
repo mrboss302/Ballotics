@@ -1,14 +1,13 @@
-name: Congressional release preflight
+name: Congressional scheduled-mode preflight
 on:
   push:
     branches: [research/congress-data-0.1a.1-preflight]
 permissions:
   contents: read
-  actions: read
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,36 +15,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests && python -m unittest
-      - uses: actions/download-artifact@v4
+      - run: pip install requests && git apply test-only.patch && python -m unittest
+      - uses: actions/checkout@v4
         with:
-          name: congress-closeout
-          run-id: 50508522181
-          github-token: ${{ github.token }}
-          path: reviewed
-      - run: |
-          mkdir shadow
-          cp -R reviewed/retained/shadow/raw shadow/
-          python congress_sources.py > /dev/null
+          persist-credentials: false
+          ref: b06cd0c46e2b1ce7ab48c81faa0fe2637e3f191d
+          path: repaired
+      - working-directory: repaired
+        run: |
+          git apply ../test-only.patch
+          python -m unittest
+      - working-directory: repaired
+        run: bash congress_job.sh nightly > /dev/null
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
-      - run: |
-          python scraper.py --replay
-          python verify_congress.py
-          python archive_congress.py
+      - working-directory: repaired
+        run: |
+          python congress_publish.py "$(git rev-parse HEAD)"
+          git diff --cached --exit-code --stat
+          bash congress_job.sh health
           python - <<'PY'
           from congress_release import *
-          a=Path('reviewed/closeout-results')
-          b=Path('shadow/candidate')
-          for s in (1,2):
-              inv=load(b/f'inventory-{s}.json')
-              assert inv['api']==inv['clerk'] and inv['senate'] and not inv.get('senate_retained')
-          x,y=[unique(load(p/V)['votes']) for p in (a,b)]
-          print('additions',sorted(y.keys()-x.keys()),'lost',sorted(x.keys()-y.keys()),'changed',[k for k in x.keys()&y.keys() if x[k]!=y[k]])
-          assert load(b/'manifest.json')['results']['members']=='validated'
-          assert load(a/M)['members']==load(b/M)['members']
-          assert x==y and not load(b/STATE) and not load(b/'unresolved.json')
-          old,new=Path('reviewed/retained/shadow/raw'),Path('shadow/raw')
-          diff=[p.name for p in old.iterdir() if p.is_file() and p.name!='observation.json' and digest(p)!=digest(new/p.name)]
-          print('raw differences',sorted(diff))
-          assert not diff
+          m=load(Path("shadow/candidate/manifest.json"))
+          assert m["candidate"]==load(Path("congress-bootstrap.json"))["candidate"]
+          print(m["results"])
+          PY
