@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "latest-members.json": "2ff8dded8410eb2b191838e6845745ba6dd595a9f568cae321b857dacf726a20",
+    "latest-votes.json": "4169c11b5a0f4acaf05a7ead29cecbff031b8214f72de96cfeb574c9d15a3a58"
+  },
+  "candidate": {
+    "latest-members.json": "2a2a4bcad52984be8599b160e331b19b896984f2ce7643d78fe0737ca3cf07af",
+    "latest-votes.json": "e45eb3d68a0f1ca20764a2715bb74bdc2bf8eab6a26176d1ca84625c4dcfe04d",
+    "congress-retry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "edition": "b2ceaeeb4a16a2ac1c08931d21a409a9c8c9fa4b7e73597c309c170e0f51c303"
+}

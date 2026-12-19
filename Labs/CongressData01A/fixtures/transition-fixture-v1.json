@@ -1,0 +1,179 @@
+{
+  "kind": "syntheticTestOnly",
+  "rows": [
+    {
+      "term": {
+        "number": 119,
+        "starts": "2025-01-03T17:00:00Z",
+        "ends": "2027-01-03T17:00:00Z"
+      },
+      "seatKey": "house:XX01",
+      "occupancy": {
+        "memberId": "Z000001",
+        "status": "sworn",
+        "affiliation": "D",
+        "caucus": "D",
+        "effectiveFrom": "2025-01-03T17:00:00Z",
+        "effectiveUntil": "2026-08-01T12:00:00Z",
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 119,
+        "starts": "2025-01-03T17:00:00Z",
+        "ends": "2027-01-03T17:00:00Z"
+      },
+      "seatKey": "house:XX01",
+      "occupancy": {
+        "memberId": "Z000001",
+        "status": "sworn",
+        "affiliation": "I",
+        "caucus": null,
+        "effectiveFrom": "2026-08-01T12:00:00Z",
+        "effectiveUntil": "2026-12-20T17:00:00Z",
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 119,
+        "starts": "2025-01-03T17:00:00Z",
+        "ends": "2027-01-03T17:00:00Z"
+      },
+      "seatKey": "house:XX01",
+      "occupancy": {
+        "memberId": null,
+        "status": "vacant",
+        "affiliation": "vacant",
+        "caucus": null,
+        "effectiveFrom": "2026-12-20T17:00:00Z",
+        "effectiveUntil": "2027-01-03T17:00:00Z",
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 120,
+        "starts": "2027-01-03T17:00:00Z",
+        "ends": "2029-01-03T17:00:00Z"
+      },
+      "seatKey": "house:XX01",
+      "occupancy": {
+        "memberId": "Z000002",
+        "status": "memberElect",
+        "affiliation": "R",
+        "caucus": "R",
+        "effectiveFrom": "2026-11-03T00:00:00Z",
+        "effectiveUntil": "2027-01-03T18:00:00Z",
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 120,
+        "starts": "2027-01-03T17:00:00Z",
+        "ends": "2029-01-03T17:00:00Z"
+      },
+      "seatKey": "house:XX01",
+      "occupancy": {
+        "memberId": "Z000002",
+        "status": "sworn",
+        "affiliation": "R",
+        "caucus": "R",
+        "effectiveFrom": "2027-01-03T18:00:00Z",
+        "effectiveUntil": null,
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 119,
+        "starts": "2025-01-03T17:00:00Z",
+        "ends": "2027-01-03T17:00:00Z"
+      },
+      "seatKey": "senate:XX:2",
+      "occupancy": {
+        "memberId": "Z000003",
+        "status": "sworn",
+        "affiliation": "R",
+        "caucus": "R",
+        "effectiveFrom": "2025-01-03T17:00:00Z",
+        "effectiveUntil": "2027-01-03T17:00:00Z",
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    },
+    {
+      "term": {
+        "number": 120,
+        "starts": "2027-01-03T17:00:00Z",
+        "ends": "2029-01-03T17:00:00Z"
+      },
+      "seatKey": "senate:XX:2",
+      "occupancy": {
+        "memberId": "Z000003",
+        "status": "sworn",
+        "affiliation": "R",
+        "caucus": "R",
+        "effectiveFrom": "2027-01-03T17:00:00Z",
+        "effectiveUntil": null,
+        "swornOn": null,
+        "electedOn": null,
+        "sourceId": "synthetic"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "at": "2026-08-01T11:59:59Z",
+      "expected": [
+        "Z000001:D",
+        "Z000003:R"
+      ]
+    },
+    {
+      "at": "2026-08-01T12:00:00Z",
+      "expected": [
+        "Z000001:I",
+        "Z000003:R"
+      ]
+    },
+    {
+      "at": "2026-12-20T17:00:00Z",
+      "expected": [
+        "Z000003:R"
+      ]
+    },
+    {
+      "at": "2027-01-03T16:59:59Z",
+      "expected": [
+        "Z000003:R"
+      ]
+    },
+    {
+      "at": "2027-01-03T17:00:00Z",
+      "expected": [
+        "Z000003:R"
+      ]
+    },
+    {
+      "at": "2027-01-03T18:00:00Z",
+      "expected": [
+        "Z000002:R",
+        "Z000003:R"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "revision": "2026-12-19-01a",
+  "records": [
+    {
+      "namespace": "senate-lis",
+      "source_id": "S419",
+      "bioguide_id": "M001190",
+      "name": "Markwayne Mullin",
+      "party": "R",
+      "state": "OK",
+      "observed_ballot_count": 64,
+      "service_start": "2023-01-03",
+      "service_end_date": "2026-03-23",
+      "status": "official-source-correlated-human-review",
+      "evidence": [
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00001.xml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00064.xml",
+        "https://www.senate.gov/states/OK/senators.shtml",
+        "https://www.congress.gov/member/markwayne-mullin/M001190"
+      ],
+      "note": "Senate ballot XML explicitly names LIS S419; official state historical roster links that service record directly to BioGuide M001190. Date precision only; retain ballot and raw namespace."
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "C001127",
+      "bioguide_id": "C001127",
+      "name": "Cherfilus-McCormick",
+      "party": "D",
+      "state": "FL",
+      "observed_ballot_count": 126,
+      "status": "verified-direct-clerk-id",
+      "evidence": [
+        "https://clerk.house.gov/evs/2026/roll001.xml"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000594",
+      "bioguide_id": "G000594",
+      "name": "Gonzales, Tony",
+      "party": "R",
+      "state": "TX",
+      "observed_ballot_count": 110,
+      "status": "verified-direct-clerk-id",
+      "evidence": [
+        "https://clerk.house.gov/evs/2026/roll001.xml"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "S001157",
+      "bioguide_id": "S001157",
+      "name": "Scott, David",
+      "party": "D",
+      "state": "GA",
+      "observed_ballot_count": 131,
+      "status": "verified-direct-clerk-id",
+      "evidence": [
+        "https://clerk.house.gov/evs/2026/roll001.xml"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "S001193",
+      "bioguide_id": "S001193",
+      "name": "Swalwell",
+      "party": "D",
+      "state": "CA",
+      "observed_ballot_count": 108,
+      "status": "verified-direct-clerk-id",
+      "evidence": [
+        "https://clerk.house.gov/evs/2026/roll001.xml"
+      ]
+    },
+    {
+      "namespace": "bioguide",
+      "source_id": "G000359",
+      "bioguide_id": "G000359",
+      "name": "Lindsey O. Graham",
+      "party": "R",
+      "state": "SC",
+      "observed_ballot_count": 190,
+      "status": "historical-service-record",
+      "evidence": [
+        "https://www.senate.gov/states/SC/senators.shtml"
+      ]
+    },
+    {
+      "namespace": "senate-lis",
+      "source_id": "S293",
+      "bioguide_id": "G000359",
+      "name": "Lindsey Graham",
+      "state": "SC",
+      "evidence": [
+        "https://www.senate.gov/states/SC/senators.shtml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml"
+      ]
+    },
+    {
+      "namespace": "senate-lis",
+      "source_id": "S350",
+      "bioguide_id": "R000595",
+      "name": "Marco Rubio",
+      "state": "FL",
+      "evidence": [
+        "https://www.senate.gov/states/FL/senators.shtml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml"
+      ]
+    },
+    {
+      "namespace": "senate-lis",
+      "source_id": "S421",
+      "bioguide_id": "V000137",
+      "name": "JD Vance",
+      "state": "OH",
+      "evidence": [
+        "https://www.senate.gov/states/OH/senators.shtml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00001.xml"
+      ]
+    },
+    {
+      "namespace": "senate-lis",
+      "source_id": "S440",
+      "bioguide_id": "A000383",
+      "name": "Alan Armstrong",
+      "state": "OK",
+      "evidence": [
+        "https://www.senate.gov/states/OK/senators.shtml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00162.xml"
+      ]
+    },
+    {
+      "namespace": "senate-lis",
+      "source_id": "S438",
+      "bioguide_id": "H001104",
+      "name": "Jon Husted",
+      "state": "OH",
+      "evidence": [
+        "https://www.senate.gov/states/OH/senators.shtml",
+        "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00001.xml"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000585",
+      "bioguide_id": "G000585",
+      "name": "Jimmy Gomez",
+      "state": "CA",
+      "evidence": [
+        "https://clerk.house.gov/xml/lists/MemberData.xml",
+        "https://clerk.house.gov/evs/2026/roll096.xml"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "C001078",
+      "bioguide_id": "C001078",
+      "name": "Gerald E. Connolly",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/C001078?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000551",
+      "bioguide_id": "G000551",
+      "name": "Ra\u00fal M. Grijalva",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000551?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000578",
+      "bioguide_id": "G000578",
+      "name": "Matt Gaetz",
+      "last_congress": 118,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000578?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000590",
+      "bioguide_id": "G000590",
+      "name": "Mark E. Green",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000590?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000596",
+      "bioguide_id": "G000596",
+      "name": "Marjorie Taylor Greene",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000596?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "L000578",
+      "bioguide_id": "L000578",
+      "name": "Doug LaMalfa",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/L000578?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "S001207",
+      "bioguide_id": "S001207",
+      "name": "Mikie Sherrill",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/S001207?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "T000489",
+      "bioguide_id": "T000489",
+      "name": "Sylvester Turner",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/T000489?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "W000823",
+      "bioguide_id": "W000823",
+      "name": "Michael Waltz",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/W000823?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    }
+  ]
+}
