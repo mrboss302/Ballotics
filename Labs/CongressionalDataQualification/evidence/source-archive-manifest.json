@@ -1,0 +1,22 @@
+[
+  {
+    "file": "ballotics-extended-qualification.zip",
+    "bytes": 148649,
+    "sha256": "fc0a956a9eb292deed4662499766e82be0d2ad612fb0d55f7e5311230917d9ca"
+  },
+  {
+    "file": "ballotics-index-qualification.zip",
+    "bytes": 716769,
+    "sha256": "f214bfaa12e3dfd774b416e3bfcdd9167877432241511b2d68e714323f921d63"
+  },
+  {
+    "file": "congress-research-119-1.zip",
+    "bytes": 6720522,
+    "sha256": "2fb565b358956c812d64b9ae863c5f108013274c97e23233f5927e0481b9e44c"
+  },
+  {
+    "file": "congress-research-119-2.zip",
+    "bytes": 7045969,
+    "sha256": "cc0956be47af4264198142e6786dfd0086f173670c025ec54c02541c79ea5e22"
+  }
+]

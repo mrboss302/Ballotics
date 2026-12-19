@@ -1,0 +1,56 @@
+{
+  "118/1": {
+    "count": 724,
+    "source_url_match": 724,
+    "no_legislation_type": 30,
+    "question_at_list_level": 0,
+    "vote_types": {
+      "Recorded Vote": 444,
+      "Yea-and-Nay": 176,
+      "2/3 Yea-And-Nay": 98,
+      "Quorum": 5,
+      "2/3 Recorded Vote": 1
+    },
+    "updateDate_minus_startDate_seconds_median": 64223782.0
+  },
+  "118/2": {
+    "count": 517,
+    "source_url_match": 517,
+    "no_legislation_type": 1,
+    "question_at_list_level": 0,
+    "vote_types": {
+      "Recorded Vote": 192,
+      "2/3 Yea-And-Nay": 150,
+      "Yea-and-Nay": 174,
+      "Quorum": 1
+    },
+    "updateDate_minus_startDate_seconds_median": 30435616.0
+  },
+  "119/1": {
+    "count": 362,
+    "source_url_match": 362,
+    "no_legislation_type": 5,
+    "question_at_list_level": 0,
+    "vote_types": {
+      "2/3 Yea-And-Nay": 83,
+      "Recorded Vote": 84,
+      "Yea-and-Nay": 193,
+      "2/3 Recorded Vote": 1,
+      "Quorum": 1
+    },
+    "updateDate_minus_startDate_seconds_median": 2446474.5
+  },
+  "119/2": {
+    "count": 380,
+    "source_url_match": 380,
+    "no_legislation_type": 3,
+    "question_at_list_level": 0,
+    "vote_types": {
+      "Recorded Vote": 77,
+      "2/3 Yea-And-Nay": 111,
+      "Yea-and-Nay": 191,
+      "Quorum": 1
+    },
+    "updateDate_minus_startDate_seconds_median": 85706.0
+  }
+}

@@ -1,0 +1,11 @@
+test_authenticated_session_inventory (test_detail_comparison.DetailTests) ... ok
+test_authenticated_speaker_response_schema (test_detail_comparison.DetailTests) ... ok
+test_clerk_pagination (test_detail_comparison.DetailTests) ... ok
+test_nested_members_pagination (test_detail_comparison.DetailTests) ... ok
+test_overall_totals_not_party_subtotal (test_detail_comparison.DetailTests) ... ok
+test_boundaries (test_research.TransitionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "compared": 380,
+  "discrepancy_count": 2,
+  "affected_votes_by_source": {
+    "clerk": 0,
+    "api": 1
+  },
+  "discrepancies": [
+    {
+      "vote": "119-H-2-96",
+      "source": "api",
+      "scope": "party",
+      "party": "republican",
+      "cast": "yea",
+      "reported": 212,
+      "ballots": 213
+    },
+    {
+      "vote": "119-H-2-96",
+      "source": "api",
+      "scope": "party",
+      "party": "independent",
+      "cast": "yea",
+      "reported": 1,
+      "ballots": 0
+    }
+  ]
+}

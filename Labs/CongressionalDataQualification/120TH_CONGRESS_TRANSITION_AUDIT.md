@@ -1,0 +1,13 @@
+# 120th Congress transition audit
+
+The 120th starts January 3, 2027 at noon Eastern (17:00 UTC), per the [Twentieth Amendment](https://www.archives.gov/founding-docs/amendments-11-27). The existing vote and member scrapers derive Congress from UTC year and change too early January 1; session assumptions also rely on parity. House URLs use vote calendar year, which does not by itself identify Congress/session. Research `congress_at` uses constitutional boundary and passes five assertions for past and upcoming dates. The session must come from authoritative session metadata, which may differ from the term boundary.
+
+Alpha 0.3C already includes `Data/Congress/transition-fixture-v1.json` and `Reports/BALLOTICS_CONGRESSIONAL_TRANSITION.md`; reported six native fixture probes include party change, vacancy, expiration, continuing senator and delayed swearing. Preserve those fixtures and distinguish term, session, and membership effective intervals. No new production data has been published.
+
+Transition gate: archive signed 119th editions, preserve all former members and historical ballots; ingest and verify incoming member-elect and swearing events; verify official leadership and new session dates; namespace roll resets by Congress/session/chamber; publish dated composition and verified district boundary edition (avoid implicit 119th geometry); test January 1, January 3 before/after noon, special elections and interrupted service, delayed oath, and reconciliation from previous session. The production date logic and missing-value recovery need a separately approved change before rollover.
+
+## Authenticated session metadata
+
+The Congress.gov `congress/current` response identifies 119 and provides separate House and Senate session records (each has session 1 and 2). First session ends January 3, 2026, second starts January 3, 2026, and current session end is absent. These are date-only values, not exact effective timestamps. Congress 118 has historical session records from the same authenticated source. See `evidence/authenticated-current-congress.json` and `evidence/authenticated-118-congress.json`.
+
+The API can corroborate the transition calendar and chamber-specific session identifiers, with the constitutional noon boundary used for term identity. Upcoming 120th service remains anchored to the constitutional boundary and actual oath/appointment evidence. No automatic creation of 120th member terms, new leadership or roll calls should be based on a calendar year or absent Congress API result. The full 118/119 index parity now establishes the archived vote identity sets to preserve during migration; research never changes them.

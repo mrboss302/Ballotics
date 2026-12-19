@@ -1,0 +1,41 @@
+{
+  "files": {
+    "latest-members.json": "9ef59169ae3051d22d58e4dc5788c7057113ff38041f93b3bf744914bd5e9afa",
+    "latest-votes.json": "ef1ad1e12499df074a4a96a1ba4dce0b54de8f8bbac996888ba3b1ff6dc69ba9"
+  },
+  "groups": {
+    "119/2/House": {
+      "count": 327,
+      "duplicate_rolls": 0,
+      "empty_ballots": 0,
+      "max_roll": 327,
+      "missing_numbers": [],
+      "unmatched_ballots": 475
+    },
+    "119/2/Senate": {
+      "count": 279,
+      "duplicate_rolls": 0,
+      "empty_ballots": 2,
+      "max_roll": 279,
+      "missing_numbers": [],
+      "unmatched_ballots": 254
+    }
+  },
+  "member_count": 539,
+  "recorded_error_count": 2,
+  "total_field_discrepancies": 847,
+  "unmatched_ids": {
+    "C001127": 126,
+    "G000359": 190,
+    "G000594": 110,
+    "S001157": 131,
+    "S001193": 108,
+    "S419": 64
+  },
+  "vote_metadata": {
+    "congress": 119,
+    "generated_at": "2026-11-22T16:05:39.978018Z",
+    "session": 2,
+    "version": 2
+  }
+}

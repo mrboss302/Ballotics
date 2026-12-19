@@ -1,0 +1,109 @@
+{
+  "scope": "119th Congress current through 2026-12-17",
+  "sessions": {
+    "1": {
+      "api_ballots": 156713,
+      "clerk_ballots": 156713,
+      "compared": 362,
+      "member_complete": 362,
+      "unresolved": 0,
+      "votes_with_differences": 362,
+      "categories": {
+        "party_label_equivalent": 722,
+        "candidate_zero_omitted": 2,
+        "nonlegislative_marker": 4,
+        "distinct_amendment_number_namespaces": 49,
+        "clerk_territorial_placeholder_api_enrichment": 282,
+        "unexplained": 1
+      },
+      "unexplained": [
+        {
+          "vote": "119-H-1-187",
+          "category": "unexplained",
+          "field": "amendment_number",
+          "clerk": null,
+          "api": "40"
+        }
+      ],
+      "source_url_matches": 362
+    },
+    "2": {
+      "api_ballots": 164061,
+      "clerk_ballots": 164061,
+      "compared": 380,
+      "member_complete": 380,
+      "unresolved": 0,
+      "votes_with_differences": 380,
+      "categories": {
+        "party_label_equivalent": 760,
+        "nonlegislative_marker": 3,
+        "distinct_amendment_number_namespaces": 41,
+        "clerk_territorial_placeholder_api_enrichment": 228,
+        "unexplained": 2
+      },
+      "unexplained": [
+        {
+          "vote": "119-H-2-96",
+          "category": "unexplained",
+          "field": "member_party",
+          "member_id": "K000401",
+          "clerk": "I",
+          "api": "R"
+        },
+        {
+          "vote": "119-H-2-122",
+          "category": "unexplained",
+          "field": "amendment_number",
+          "clerk": null,
+          "api": "175"
+        }
+      ],
+      "source_url_matches": 380
+    }
+  },
+  "rolls_compared": 742,
+  "ballots_per_source": 320774,
+  "all_member_responses_complete": true,
+  "source_url_matches": 742,
+  "raw_discrepancies_by_field": {
+    "amendment_number": 92,
+    "candidate_total.not voting": 1,
+    "candidate_total.present": 1,
+    "legislation": 7,
+    "member_state": 510,
+    "party_total.democrat": 741,
+    "party_total.democratic": 741,
+    "member_party": 1
+  },
+  "classified_discrepancies": {
+    "party_label_equivalent": 1482,
+    "candidate_zero_omitted": 2,
+    "nonlegislative_marker": 7,
+    "distinct_amendment_number_namespaces": 90,
+    "clerk_territorial_placeholder_api_enrichment": 510,
+    "unexplained": 3
+  },
+  "errors": [],
+  "benchmarks": {
+    "api": {
+      "requests": 1495,
+      "statuses": {
+        "200": 1488,
+        "TimeoutError": 7
+      },
+      "successful_bytes": 82570730,
+      "median_seconds": 8.03365,
+      "p95_seconds": 22.6893
+    },
+    "clerk": {
+      "requests": 817,
+      "statuses": {
+        "200": 817
+      },
+      "successful_bytes": 73159663,
+      "median_seconds": 0.1531,
+      "p95_seconds": 0.332
+    }
+  },
+  "unresolved_identifiers": 0
+}

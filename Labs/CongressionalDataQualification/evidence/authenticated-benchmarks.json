@@ -1,0 +1,21 @@
+{
+  "api": {
+    "median_seconds": 5.4028,
+    "p95_seconds": 13.3178,
+    "requests": 45,
+    "statuses": {
+      "200": 44,
+      "404": 1
+    },
+    "successful_bytes": 1563229
+  },
+  "clerk": {
+    "median_seconds": 0.155,
+    "p95_seconds": 0.2191,
+    "requests": 200,
+    "statuses": {
+      "200": 200
+    },
+    "successful_bytes": 8546364
+  }
+}
