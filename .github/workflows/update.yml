@@ -1,50 +1,55 @@
 name: Nightly Data Sync
-
 on:
   schedule:
-    - cron: '0 8 * * *' 
-  workflow_dispatch: 
-
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: Install the pinned, reviewed 119th repair once
+        type: boolean
+        default: false
 permissions:
   contents: write
-
+  actions: read
+concurrency:
+  group: ballotics-congress-publication
+  cancel-in-progress: false
 jobs:
-  build-and-publish:
+  publish:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    env:
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    timeout-minutes: 45
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip' 
-
-      - name: Install Dependencies
+      - run: pip install requests
+      - run: python -m unittest -v
+      - uses: actions/download-artifact@v4
+        if: inputs.bootstrap
+        with:
+          name: congress-closeout
+          run-id: 50508522181
+          github-token: ${{ github.token }}
+          path: reviewed
+      - if: inputs.bootstrap
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run Vote Scraper
+          mkdir shadow
+          cp -R reviewed/retained/shadow/raw shadow/
+          cp reviewed/retained/shadow/candidate/latest-members.json shadow/raw/
+          bash congress_job.sh bootstrap
+      - if: ${{ !inputs.bootstrap }}
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python scraper.py
-
-      - name: Run Member Scraper
-        # No API keys needed for this script since it hits public XML endpoints!
-        run: python members_scraper.py
-
-      - name: Commit and Push Data
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          
-          # Add both generated JSON files to the commit
-          git add latest-votes.json latest-members.json
-          
-          git commit -m "Automated nightly data sync (Votes & Members)" || echo "No changes to commit"
-          git push
+        run: bash congress_job.sh nightly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-validation
+          path: |
+            shadow/candidate/
+            editions/119/*/edition.json
+          retention-days: 60
+      - run: bash congress_job.sh publish
+      - run: bash congress_job.sh health

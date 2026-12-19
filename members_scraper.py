@@ -77,8 +77,8 @@ def utc_now_iso() -> str:
 
 
 def congress_number(now: Optional[datetime] = None) -> int:
-    year = (now or datetime.now(timezone.utc)).year
-    return 119 + (year - 2025) // 2
+    from congress_sources import term
+    return term(now or datetime.now(timezone.utc))
 
 
 def safe_text(node: Optional[ET.Element]) -> str:
@@ -125,6 +125,9 @@ def normalize_house_district(raw: str) -> str:
 
 
 def is_vacant_house_seat(info: ET.Element) -> bool:
+    if (not any(safe_text(info.find(k)) for k in ("bioguideid","firstname","lastname","official-name","party"))
+            and safe_text(info.find("footnote")).lower().startswith("vacancy due to ")):
+        return True
     for tag in ("firstname", "lastname", "official-name", "courtesy"):
         if safe_text(info.find(tag)).lower() in {"vacant", "vacancy", "currently vacant"}:
             return True
@@ -138,9 +141,14 @@ def request_url(url: str, *, session: Optional[requests.Session] = None,
     Avoid logging URL query params because they may contain a Congress.gov API key.
     """
     http = session or requests
+    params = dict(params or {})
+    headers = dict(HEADERS)
+    key = params.pop("api_key", "")
+    if key:
+        headers["X-Api-Key"] = key
     for attempt in range(1, RETRIES + 1):
         try:
-            response = http.get(url, params=params, headers=HEADERS, timeout=TIMEOUT)
+            response = http.get(url, params=params, headers=headers, timeout=TIMEOUT, allow_redirects=not key)
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
@@ -735,7 +743,10 @@ def atomic_write(path: Path, value: Dict[str, Any]) -> None:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
                                          prefix=f".{path.name}.", suffix=".tmp", delete=False) as fp:
             tmp_path = Path(fp.name)
-            json.dump(value, fp, indent=2, ensure_ascii=False)
+            if path.name == "latest-votes.json":
+                json.dump(value, fp, separators=(",", ":"), ensure_ascii=False)
+            else:
+                json.dump(value, fp, indent=2, ensure_ascii=False)
             fp.write("\n")
             fp.flush()
             os.fsync(fp.fileno())
@@ -844,6 +855,9 @@ def build_member_database(filename: str = OUTPUT_FILE, *, api_key: Optional[str]
         LOGGER.error("Publication blocked: %s", "; ".join(failures))
         return False
     assert house_xml is not None
+    declared = house_xml.findtext("title-info/congress-num")
+    if declared and declared != str(congress_number()):
+        failures.append("Clerk term mismatch")
     house, hstats = parse_house_members(house_xml)
     contacts = parse_senate_contacts(contact_xml)
     if senate_xml is not None:

@@ -1,0 +1,12 @@
+{
+  "source": "https://api.congress.gov/v3/house-vote/119/2/96/members?format=json&limit=250&offset=0",
+  "sha256": "7b2725b8da4be741f91c55fd12eac7eb53a2adcfd3ff7226aa9410cc26b0a2da",
+  "ballot": {
+    "bioguideID": "K000401",
+    "firstName": "Kevin",
+    "lastName": "Kiley",
+    "voteCast": "Yea",
+    "voteParty": "R",
+    "voteState": "CA"
+  }
+}
