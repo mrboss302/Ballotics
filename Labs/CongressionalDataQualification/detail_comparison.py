@@ -2,6 +2,7 @@
 """Compare independently discovered common House rolls, retaining discrepancies."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 import json
 from pathlib import Path
@@ -48,6 +49,7 @@ def xml_vote(body):
     values={tag:meta.findtext(tag) for tag in ('congress','session','rollcall-num','vote-question','vote-type','vote-result','legis-num','amendment-num','amendment-author','action-date','action-time','vote-desc')}
     values['date']=house_date(root)
     values['totals']={k:number(meta.findtext('.//totals-by-vote/'+tag)) for k,tag in COUNTS.items()}
+    values['candidate_totals']={norm(x.findtext('candidate')):number(x.findtext('candidate-total')) for x in meta.findall('.//totals-by-candidate')}
     values['party_totals']={norm(x.findtext('party')):{k:number(x.findtext(tag)) for k,tag in COUNTS.items()} for x in meta.findall('.//totals-by-party')}
     ballots=[]
     for row in root.findall('.//recorded-vote'):
@@ -110,7 +112,11 @@ def compare(congress,session,roll,xml,xml_rows,api,api_rows,member_complete,xml_
         except (TypeError,ValueError):return value
     check('start_date_time',xml['date'],api.get('startDate'),date_semantic)
     party=party_totals(api)
-    if party:
+    if xml['candidate_totals']:
+        candidates={norm(x.get('candidate')):number(x.get('total')) for x in api.get('votePartyTotal',[]) if x.get('candidate')}
+        for name in sorted(set(xml['candidate_totals'])|set(candidates)):
+            check('candidate_total.'+name,xml['candidate_totals'].get(name),candidates.get(name))
+    elif party:
         overall={k:sum(v[k] for v in party.values()) if all(v[k] is not None for v in party.values()) else None for k in COUNTS}
         for k in COUNTS:check('total.'+k,xml['totals'][k],overall[k])
         for p in sorted(set(xml['party_totals'])|set(party)):
@@ -140,7 +146,7 @@ def compare(congress,session,roll,xml,xml_rows,api,api_rows,member_complete,xml_
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--congress',type=int,required=True);parser.add_argument('--session',type=int,required=True);parser.add_argument('--delay',type=float,default=1.1);parser.add_argument('--budget',type=int,default=2600);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--congress',type=int,required=True);parser.add_argument('--session',type=int,required=True);parser.add_argument('--delay',type=float,default=1.1);parser.add_argument('--budget',type=int,default=2600);parser.add_argument('--workers',type=int,default=6);args=parser.parse_args()
     c,s=args.congress,args.session; args.output.mkdir(parents=True,exist_ok=True);capture=Capture(args.output,args.delay,args.budget);errors=[];stats=Counter();fields=Counter()
     try:
         clerk,ck_ok,ck_count=clerk_index(capture,c,s)
@@ -149,25 +155,36 @@ def main():
         dump(args.output/'coverage.json',{'congress':c,'session':s,'clerk_complete':ck_ok,'api_complete':api_ok,'clerk_reported':ck_count,'api_reported':api_count,'clerk_only':sorted(clerk-api_rolls),'api_only':sorted(api_rolls-clerk),'common':common})
         if not (ck_ok and api_ok):raise RuntimeError('Incomplete source inventory')
         year=1789+2*(c-1)+s-1
-        for roll in sorted(clerk|api_rolls):
+        def process(roll):
             xml_url=CLERK+f'evs/{year}/roll{roll:03}.xml';path=f'house-vote/{c}/{s}/{roll}'
             body=capture.get(xml_url) if roll in clerk else None
             if body is None:
-                errors.append({'roll':roll,'reason':'clerk_fetch_missing'});continue
+                return None,{'roll':roll,'reason':'clerk_fetch_missing'}
             try:xml,xml_rows=xml_vote(body)
-            except (ET.ParseError,AttributeError,ValueError):errors.append({'roll':roll,'reason':'clerk_xml_invalid'});continue
+            except (ET.ParseError,AttributeError,ValueError):return None,{'roll':roll,'reason':'clerk_xml_invalid'}
             if roll not in api_rolls:
-                errors.append({'roll':roll,'reason':'clerk_only','question':xml['vote-question'],'measure':xml['legis-num'],'type':xml['vote-type']});continue
-            payload=capture.api(path)
-            detail=(payload or {}).get('houseRollCallVote')
-            if not isinstance(detail,dict):errors.append({'roll':roll,'reason':'api_detail_missing'});continue
-            members,complete=api_member_rows(capture,path+'/members')
-            result=compare(c,s,roll,xml,xml_rows,detail,members,complete,xml_url)
-            stats['compared']+=1;stats['clerk_ballots']+=len(xml_rows);stats['api_ballots']+=len(members);stats['member_complete']+=complete
-            stats['votes_with_differences']+=bool(result['differences']);stats['unresolved']+=len(result['unresolved'])
-            fields.update(d['field'] for d in result['differences'])
-            with (args.output/'comparisons.jsonl').open('a') as f:f.write(json.dumps(result)+'\n')
-            if stats['compared']%50==0:print('PROGRESS',c,s,stats['compared'],len(common),flush=True)
+                return None,{'roll':roll,'reason':'clerk_only','question':xml['vote-question'],'measure':xml['legis-num'],'type':xml['vote-type']}
+            try:
+                payload=capture.api(path)
+                detail=(payload or {}).get('houseRollCallVote')
+                if not isinstance(detail,dict):return None,{'roll':roll,'reason':'api_detail_missing'}
+                members,complete=api_member_rows(capture,path+'/members')
+                result=compare(c,s,roll,xml,xml_rows,detail,members,complete,xml_url)
+                return result,None
+            except RuntimeError:
+                return None,{'roll':roll,'reason':'request_budget_exhausted'}
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures={pool.submit(process,roll):roll for roll in sorted(clerk|api_rolls)}
+            for future in as_completed(futures):
+                try:result,error=future.result()
+                except (AttributeError,KeyError,TypeError,ValueError) as exc:
+                    errors.append({'roll':futures[future],'reason':'comparison_schema_error','type':type(exc).__name__});continue
+                if error:errors.append(error);continue
+                stats['compared']+=1;stats['clerk_ballots']+=result['clerk_ballots'];stats['api_ballots']+=result['api_ballots'];stats['member_complete']+=result['member_complete']
+                stats['votes_with_differences']+=bool(result['differences']);stats['unresolved']+=len(result['unresolved'])
+                fields.update(d['field'] for d in result['differences'])
+                with (args.output/'comparisons.jsonl').open('a') as f:f.write(json.dumps(result)+'\n')
+                if stats['compared']%50==0:print('PROGRESS',c,s,stats['compared'],len(common),flush=True)
     finally:
         summary={'congress':c,'session':s,'counts':dict(stats),'differences_by_field':dict(fields),'errors':errors}
         dump(args.output/'detail-summary.json',summary);print('DETAIL_SUMMARY',json.dumps(summary),flush=True);benchmarks(capture,args.output)

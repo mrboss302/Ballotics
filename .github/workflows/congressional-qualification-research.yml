@@ -5,22 +5,29 @@ on:
     paths:
       - '.github/workflows/congressional-qualification-research.yml'
       - 'Labs/CongressionalDataQualification/authenticated.py'
+      - 'Labs/CongressionalDataQualification/detail_comparison.py'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Research mode
+        default: detail
+        type: choice
+        options: [detail, indexes]
 permissions:
   contents: read
 concurrency:
   group: congressional-qualification-research
   cancel-in-progress: false
 jobs:
-  research:
-    if: github.ref == 'refs/heads/research/congressional-data-qualification-live'
+  indexes:
+    if: github.ref == 'refs/heads/research/congressional-data-qualification-live' && github.event_name == 'workflow_dispatch' && inputs.mode == 'indexes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Run authenticated read-only probes and four-session indexes
+      - name: Authenticated route probes and lists
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
         run: python3 Labs/CongressionalDataQualification/authenticated.py --output "${RUNNER_TEMP}/congress-research" --budget 150
@@ -28,5 +35,44 @@ jobs:
         if: always()
         with:
           name: congress-qualification-indexes
+          path: ${{ runner.temp }}/congress-research/
+          retention-days: 14
+  compare:
+    if: github.ref == 'refs/heads/research/congressional-data-qualification-live' && (github.event_name == 'push' || inputs.mode == 'detail')
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - congress: 118
+            session: 1
+            budget: 1530
+          - congress: 118
+            session: 2
+            budget: 1100
+          - congress: 119
+            session: 1
+            budget: 790
+          - congress: 119
+            session: 2
+            budget: 820
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run full independent vote and ballot comparison
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: >
+          python3 Labs/CongressionalDataQualification/detail_comparison.py
+          --output "${RUNNER_TEMP}/congress-research"
+          --congress ${{ matrix.congress }} --session ${{ matrix.session }}
+          --budget ${{ matrix.budget }} --workers 6 --delay 0.35
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-research-${{ matrix.congress }}-${{ matrix.session }}
           path: ${{ runner.temp }}/congress-research/
           retention-days: 14

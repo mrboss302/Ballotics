@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import statistics
+import threading
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -70,17 +71,22 @@ class Capture:
         self.raw = output/'raw'
         self.raw.mkdir(parents=True,exist_ok=True)
         self.last_api = 0
+        self.lock = threading.Lock()
+        self.request_id = 0
 
     def get(self, url, api=False):
         for attempt in range(3):
-            if api:
-                if self.api_requests >= self.budget:
-                    raise RuntimeError('API request budget exhausted')
-                time.sleep(max(0,self.delay-(time.monotonic()-self.last_api)))
-                self.last_api = time.monotonic()
-                self.api_requests += 1
+            with self.lock:
+                if api:
+                    if self.api_requests >= self.budget:
+                        raise RuntimeError('API request budget exhausted')
+                    time.sleep(max(0,self.delay-(time.monotonic()-self.last_api)))
+                    self.last_api = time.monotonic()
+                    self.api_requests += 1
+                request_id=self.request_id
+                self.request_id+=1
             stamp=now(); start=time.monotonic()
-            event={'url':url,'retrieved_at':stamp,'attempt':attempt+1,'source':'api' if api else 'clerk'}
+            event={'request_id':request_id,'url':url,'retrieved_at':stamp,'attempt':attempt+1,'source':'api' if api else 'clerk'}
             status=None
             try:
                 headers={'User-Agent':'Ballotics congressional qualification (read-only)'}
@@ -92,7 +98,7 @@ class Capture:
                     event.update(status=status,bytes=len(body),sha256=hashlib.sha256(body).hexdigest())
                     # The key is never in URLs or reports. Redact if a response happens to echo it.
                     sanitized=body.replace(self.key.encode(),b'[REDACTED]')
-                    (self.raw/f'{len(self.events):06}.bin').write_bytes(sanitized)
+                    (self.raw/f'{request_id:06}.bin').write_bytes(sanitized)
                     result=json.loads(sanitized) if api else sanitized
                     return result
             except HTTPError as exc:
@@ -106,9 +112,10 @@ class Capture:
                 event['error_type']=type(exc).__name__
             finally:
                 event['seconds']=round(time.monotonic()-start,4)
-                self.events.append(event)
-                with (self.output/'requests.jsonl').open('a') as f:
-                    f.write(json.dumps(event)+'\n')
+                with self.lock:
+                    self.events.append(event)
+                    with (self.output/'requests.jsonl').open('a') as f:
+                        f.write(json.dumps(event)+'\n')
             time.sleep(2**attempt)
         return None
 
