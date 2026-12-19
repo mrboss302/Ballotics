@@ -1,0 +1,28 @@
+name: Congress 0.1A shadow
+on:
+  push:
+    branches: [research/congress-data-0.1a]
+    paths: ['*.py', '.github/workflows/congress-shadow.yml', 'Labs/CongressData01A/fixtures/**']
+permissions:
+  contents: read
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: mkdir -p shadow && python congress_sources.py >shadow/requests.jsonl
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-01a
+          path: shadow/
+          retention-days: 60
