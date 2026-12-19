@@ -54,6 +54,12 @@ class XML(unittest.TestCase):
         self.assertEqual(record(2, s=1)["candidate_totals"]["Johnson (LA)"], 218)
         self.assertEqual(record(1, s=1)["totals"]["present"], 433)
 
+    def test_opening_quorum_service_exception(self):
+        v = record(1, s=1)
+        self.assertEqual(v["member_votes"]["G000578"], "Not Voting")
+        self.assertIn("G000578", v["service_exclusions"])
+        self.assertEqual(v["ballot_evidence"]["G000578"][3], "former")
+
     def test_kiley(self):
         secondary = load(FIX / "kiley.json")["ballot"]
         self.assertEqual(secondary["voteParty"], "R")

@@ -35,6 +35,7 @@ def archive(folder, destination):
             "prior-members.json": Path(M),
             "prior-votes.json": Path(V),
             "crosswalk.json": FIX / "identity-crosswalk-research.json",
+            "history.json": FIX.parent / "evidence/history.json",
         }
     )
     for name in ["cb_2024_us_cd119_5m.json", "US_HistStateTerr_Gen05.json"]:

@@ -18,23 +18,48 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - run: python -m unittest -v
-      - name: Verify official member history and inventory
+      - uses: actions/download-artifact@v4
+        with:
+          name: congress-01a
+          run-id: 50502360383
+          github-token: ${{ github.token }}
+          path: shadow
+      - run: |
+          mv shadow/requests.jsonl shadow/resumed.jsonl
+          cp Labs/CongressData01A/fixtures/345.xml shadow/raw/119-1-S-345.xml
+          python -m unittest -v >shadow/tests.log 2>&1
+      - run: mkdir -p shadow && python congress_sources.py >shadow/requests.jsonl
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      - name: Repair, replay, verify, archive and simulate publication
         run: |
-          mkdir -p shadow
-          python - <<'PY' >shadow/authenticated.jsonl
-          from congress_sources import corroborate, inventory, Path, json
-          root=Path("shadow")
-          corroborate(root)
-          for session in [1,2]:
-              rolls=inventory(119,session,True)
-              if not rolls:raise ValueError("missing API inventory")
-              (root/f"api-{session}.json").write_text(json.dumps(rolls))
+          python scraper.py --replay >shadow/replay.log
+          python verify_congress.py
+          python archive_congress.py
+          python - <<'PY'
+          from congress_release import load
+          from pathlib import Path
+          p=Path('shadow/candidate')
+          assert not load(p/'congress-retry.json')
+          assert not load(p/'unresolved.json')
+          assert load(p/'repeat.json')['identical']
+          for s in (1,2):
+              inv=load(p/f'inventory-{s}.json')
+              assert inv['api']==inv['clerk'] and inv['clerk']
           PY
+          git config user.name Shadow
+          git config user.email shadow@example.org
+          python congress_publish.py "$GITHUB_SHA"
+          git commit -qm 'Simulated release in ephemeral checkout'
+          git revert --no-edit HEAD
+          git diff --exit-code "$GITHUB_SHA" HEAD
+          git rev-parse HEAD >shadow/rollback.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: identity-check
-          path: shadow/
+          name: congress-01a
+          path: |
+            shadow/
+            !shadow/repeated/
+            editions/119/*/edition.json
           retention-days: 60

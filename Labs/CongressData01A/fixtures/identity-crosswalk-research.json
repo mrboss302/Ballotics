@@ -150,6 +150,114 @@
         "https://clerk.house.gov/xml/lists/MemberData.xml",
         "https://clerk.house.gov/evs/2026/roll096.xml"
       ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "C001078",
+      "bioguide_id": "C001078",
+      "name": "Gerald E. Connolly",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/C001078?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000551",
+      "bioguide_id": "G000551",
+      "name": "Ra\u00fal M. Grijalva",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000551?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000578",
+      "bioguide_id": "G000578",
+      "name": "Matt Gaetz",
+      "last_congress": 118,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000578?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000590",
+      "bioguide_id": "G000590",
+      "name": "Mark E. Green",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000590?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "G000596",
+      "bioguide_id": "G000596",
+      "name": "Marjorie Taylor Greene",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/G000596?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "L000578",
+      "bioguide_id": "L000578",
+      "name": "Doug LaMalfa",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/L000578?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "S001207",
+      "bioguide_id": "S001207",
+      "name": "Mikie Sherrill",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/S001207?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "T000489",
+      "bioguide_id": "T000489",
+      "name": "Sylvester Turner",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/T000489?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
+    },
+    {
+      "namespace": "house-name-id",
+      "source_id": "W000823",
+      "bioguide_id": "W000823",
+      "name": "Michael Waltz",
+      "last_congress": 119,
+      "status": "former",
+      "evidence": [
+        "https://api.congress.gov/v3/member/W000823?format=json",
+        "https://github.com/mrboss302/Ballotics/actions/runs/50503685484"
+      ]
     }
   ]
 }

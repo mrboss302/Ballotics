@@ -16,6 +16,10 @@ HISTORY = {
         "records"
     ]
 }
+HISTORICAL_TERMS = {
+    x["bioguideId"]: {int(t["congress"]) for t in x["terms"]}
+    for x in json.loads((FIX.parent / "evidence/history.json").read_text()).values()
+}
 FIELDS = ("yeas", "nays", "present", "not_voting")
 PARTY = {"Republican": "R", "Democratic": "D", "Independent": "I"}
 LABEL = {
@@ -201,6 +205,13 @@ def parse(data, key, mapping, roster):
         totals=actual,
         extra_details=details,
     )
+    record["service_exclusions"] = {
+        bio: "no matching term in authenticated history"
+        for bio in votes
+        if bio in HISTORICAL_TERMS
+        and int(c) not in HISTORICAL_TERMS[bio]
+        and bio not in roster
+    }
     record.update(
         source_sha256=sha256(data).hexdigest(),
         party_totals=parties,
