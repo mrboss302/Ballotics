@@ -1,0 +1,32 @@
+name: Congressional qualification research
+on:
+  push:
+    branches: [research/congressional-data-qualification-live]
+    paths:
+      - '.github/workflows/congressional-qualification-research.yml'
+      - 'Labs/CongressionalDataQualification/authenticated.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: congressional-qualification-research
+  cancel-in-progress: false
+jobs:
+  research:
+    if: github.ref == 'refs/heads/research/congressional-data-qualification-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run authenticated read-only probes and four-session indexes
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 Labs/CongressionalDataQualification/authenticated.py --output "${RUNNER_TEMP}/congress-research" --budget 150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-qualification-indexes
+          path: ${{ runner.temp }}/congress-research/
+          retention-days: 14
