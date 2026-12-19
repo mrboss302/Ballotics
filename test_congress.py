@@ -136,7 +136,16 @@ class XML(unittest.TestCase):
         old = unique(load(V)["votes"])
         for v in (record(), record(162, "S")):
             if v["id"] in old:
-                compare(old[v["id"]], v)
+                # Compare published rows at the same stage on either side of bootstrap.
+                key = v["id"]
+                title = v["vote_description"]
+                prefix, roll = key.rsplit("-", 1)
+                rows, retry, _ = reconcile(
+                    {key: old[key]}, {prefix + "-": [int(roll)]}, lambda _: v, {}, 1
+                )
+                self.assertFalse(retry)
+                self.assertEqual(rows[key]["source_title"], title)
+                compare(old[key], rows[key])
 
 
 class Identity(unittest.TestCase):
