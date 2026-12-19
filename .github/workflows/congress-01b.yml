@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - run: python Labs/CongressData01B/capture.py
+      - run: python Labs/CongressData01B/capture.py --supplement
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
       - uses: actions/upload-artifact@v4

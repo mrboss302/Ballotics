@@ -11,7 +11,7 @@ routes += ['member/'+k for k in 'K000401 M001190 G000578 S001157 G000359 V000137
 routes += ['nomination/119/858/actions','treaty/119/2/actions','nomination/118/1','daily-congressional-record','bill/119/hres/566/actions','bill/119/hres/1175/actions']
 def collect(route):
     key=os.environ['CONGRESS_API_KEY']
-    url='https://api.congress.gov/v3/'+route+'?format=json&limit=250'
+    url='https://api.congress.gov/v3/'+route+('&' if '?' in route else '?')+'format=json&limit=250'
     code=0
     for i in range(3):
         try:
@@ -28,6 +28,9 @@ def collect(route):
         time.sleep(2**(i+1))
     return dict(url=url,status=code,attempts=i+1)
 if __name__=='__main__':
+    import sys
+    if '--supplement' in sys.argv:
+        routes=['daily-congressional-record/172/193','daily-congressional-record/172/193/articles','bound-congressional-record/168','nomination/119/1505-3/actions','bill/119/hr/1/amendments?offset=250','member/F000484','member/J000312','member/T000250','member/M000355','member/H001098','bill/119/hr/4464/committees','amendment/119/samdt/5740','bill/119/hr/1/committees','bill/118/hr/1/committees']
     root=pathlib.Path('capture');root.mkdir()
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         index=dict(zip(routes,pool.map(collect,routes)))
