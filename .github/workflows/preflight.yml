@@ -26,7 +26,15 @@ jobs:
           git apply ../test-only.patch
           python -m unittest
       - working-directory: repaired
-        run: bash congress_job.sh nightly > /dev/null
+        run: |
+          bash congress_job.sh nightly > ../source-status.txt
+          grep '"outcome": "deferred"' ../source-status.txt | head -30
+          python - <<'PYTHON'
+          from congress_release import *
+          m=load(Path('shadow/candidate/manifest.json'))
+          print(m['results'])
+          print(load(Path('shadow/candidate/congress-retry.json')))
+          PYTHON
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
       - working-directory: repaired
