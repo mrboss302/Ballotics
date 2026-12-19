@@ -18,19 +18,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - uses: actions/download-artifact@v4
-        with:
-          name: congress-01a
-          run-id: 50501811102
-          github-token: ${{ github.token }}
-          path: shadow
-      - run: mv shadow/requests.jsonl shadow/initial.jsonl
-      - run: mkdir -p shadow && python congress_sources.py >shadow/requests.jsonl
-        env:
-          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: congress-01a
-          path: shadow/
-          retention-days: 60
+      - run: python -m unittest -v

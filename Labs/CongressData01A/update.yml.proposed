@@ -1,0 +1,47 @@
+name: Nightly Data Sync
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ballotics-congress-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python -m unittest
+      - run: python scraper.py
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-validation
+          path: shadow/candidate/
+          retention-days: 60
+      - run: |
+          python congress_publish.py "$GITHUB_SHA"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git commit -m "Publish validated congressional revisions"
+          test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
+          git push origin HEAD:refs/heads/master
+      - name: Surface degraded inputs after safe publication
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open('shadow/candidate/manifest.json'))['results']
+          if r['members']!='validated' or r['votes']!='validated' or 'derived' in r or 'inventory unavailable' in r.values() or json.load(open('congress-retry.json')):
+              raise SystemExit('Review retained datasets and deferred records')
+          PY
