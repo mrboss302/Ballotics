@@ -1,0 +1,28 @@
+name: Congress 0.1B bounded evidence
+on:
+  push:
+    branches: [research/congress-data-0.1b]
+    paths: [Labs/CongressData01B/capture.py]
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/research/congress-data-0.1b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python Labs/CongressData01B/capture.py
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: congress-01b-official
+          path: capture/
+          retention-days: 30
