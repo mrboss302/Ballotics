@@ -743,7 +743,10 @@ def atomic_write(path: Path, value: Dict[str, Any]) -> None:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
                                          prefix=f".{path.name}.", suffix=".tmp", delete=False) as fp:
             tmp_path = Path(fp.name)
-            json.dump(value, fp, indent=2, ensure_ascii=False)
+            if path.name == "latest-votes.json":
+                json.dump(value, fp, separators=(",", ":"), ensure_ascii=False)
+            else:
+                json.dump(value, fp, indent=2, ensure_ascii=False)
             fp.write("\n")
             fp.flush()
             os.fsync(fp.fileno())

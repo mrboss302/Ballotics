@@ -1,0 +1,9 @@
+# Term and service readiness
+
+The shared resolver uses Eastern noon on January 3 of the incoming odd year for modern Congresses. UTC midnight on January 1 does not trigger turnover. Tests cross 2023, 2025 and 2027 with the last 119th second at 16:59:59 UTC on January 3 and the first 120th second at 17:00 UTC. The [Twentieth Amendment](https://www.archives.gov/founding-docs/amendments-11-27) supplies the term rule.
+
+Congress.gov session records are selected separately by chamber and Eastern date. If both session numbers differ, individual votes retain their chamber session and the legacy scalar stays at the prior value. Date-only session metadata cannot establish an intra-day opening. Roll identity includes term, session and chamber. An unavailable new-term calendar prevents speculative rollover. The retained 119 calendar cannot activate the 120th.
+
+The Alpha 0.3C synthetic fixture is copied unchanged. All six supplied checks are replayed. Additional tests cover delayed service after appointment and special election. A verified service interval and sworn status are necessary for occupancy. A seat can remain vacant while a member-elect waits. A continuing senator has separately qualified rows in both terms. The transition tests are synthetic and confer no authority to publish future people.
+
+Before changing the incoming roster gate, independently verify Clerk sworn dates, Senate service and appointment dates, interrupted service, leadership effective dates and the matching signed district compatibility edition. Re-run the existing Alpha publication tools. Keep CD119 geography restricted to its original term. The 0.1A job deliberately holds incoming member publication pending this evidence. Archive the final outgoing edition after refreshing both session inventories, and verify all source hashes and prior revisions. The current candidate is unsigned and cannot serve as a final end-of-term certification.

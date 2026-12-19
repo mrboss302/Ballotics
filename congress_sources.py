@@ -184,6 +184,9 @@ def discover(c, s):
 
 def capture(root):
     root.mkdir(parents=True, exist_ok=True)
+    (root / "observation.json").write_text(
+        json.dumps({"at": datetime.now(timezone.utc).isoformat()})
+    )
 
     def xml(b):
         ET.fromstring(b)
@@ -192,33 +195,7 @@ def capture(root):
     roster = fetch(CVC, xml, "cvc")
     if roster:
         (root / "cvc.xml").write_bytes(roster)
-    meta = fetch(
-        API + "congress/current?format=json",
-        lambda b: json.loads(b)["congress"],
-        "sessions",
-        True,
-    )
-    (root / "sessions.json").write_text(json.dumps(meta))
-    history = {}
-    for (
-        bio
-    ) in "C001078 G000551 G000578 G000590 G000596 L000578 S001207 T000489 W000823 A000383 G000359 S001157 C001127 G000594 S001193 M001190 R000595 V000137".split():
-
-        def member(b):
-            m = json.loads(b)["member"]
-            return {
-                k: m.get(k)
-                for k in (
-                    "bioguideId",
-                    "currentMember",
-                    "directOrderName",
-                    "terms",
-                    "partyHistory",
-                )
-            }
-
-        history[bio] = fetch(API + f"member/{bio}?format=json", member, bio, True)
-    (root / "history.json").write_text(json.dumps(history))
+    corroborate(root)
     for s in (2, 1):
         inv = discover(119, s)
         previous = (
@@ -267,6 +244,37 @@ def capture(root):
                     [("H", n) for n in sorted(set(inv["clerk"]) | set(inv["api"]))],
                 )
             )
+
+
+def corroborate(root):
+    root.mkdir(parents=True, exist_ok=True)
+    meta = fetch(
+        API + "congress/current?format=json",
+        lambda b: json.loads(b)["congress"],
+        "sessions",
+        True,
+    )
+    require(meta and meta["number"] == 119, "requires 119th Congress calendar")
+    (root / "sessions.json").write_text(json.dumps(meta))
+    history = {}
+    member_ids = "G000585 H001104 C001078 G000551 G000578 G000590 G000596 L000578 S001207 T000489 W000823 A000383 G000359 S001157 C001127 G000594 S001193 M001190 R000595 V000137".split()
+    for bio in member_ids:
+
+        def member(b):
+            m = json.loads(b)["member"]
+            return {
+                k: m.get(k)
+                for k in (
+                    "bioguideId",
+                    "currentMember",
+                    "directOrderName",
+                    "terms",
+                    "partyHistory",
+                )
+            }
+
+        history[bio] = fetch(API + f"member/{bio}?format=json", member, bio, True)
+    (root / "history.json").write_text(json.dumps(history))
 
 
 if __name__ == "__main__":

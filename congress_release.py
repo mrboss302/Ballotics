@@ -1,6 +1,6 @@
 """Stage a v2 release. Git is the transaction boundary across files."""
 
-import json, os, shutil, tempfile, sys
+import json, shutil, tempfile, sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -47,7 +47,37 @@ def unique(rows):
 def valid(v):
     try:
         return (
-            bool(v["member_votes"] and v["question"] and v["source_sha256"])
+            bool(
+                v["member_votes"]
+                and v["question"]
+                and v["result"]
+                and len(v["source_sha256"]) == 64
+            )
+            and v["id"]
+            == f"{v['congress']}-{v['session']}-{v['chamber'][0]}-{v['roll_call_number']}"
+            and all(type(n) is int and n >= 0 for n in v["totals"].values())
+            and all(
+                isinstance(v[field], str)
+                for field in (
+                    "date",
+                    "question",
+                    "result",
+                    "required_votes",
+                    "vote_description",
+                    "vote_type",
+                    "source_url",
+                )
+            )
+            and all(
+                isinstance(v[key], dict)
+                for key in (
+                    "amendment",
+                    "bill",
+                    "tie_breaker",
+                    "member_votes",
+                    "ballot_evidence",
+                )
+            )
             and v["totals"]
             == ballot_counts(v["member_votes"].values(), v["candidate_totals"])
             and (
@@ -72,7 +102,13 @@ def reconcile(old, inventory, get, prior, day, full=False):
         absent = sorted(k for k in old if k.startswith(prefix) and k not in ids)
         changed = 0
         failures = []
-        for n in sorted(rolls, reverse=True):
+        # Limit detail traffic without allowing a failing high roll to starve older gaps.
+        budget = len(rolls) if full else 80
+        pending = sorted(n for n in rolls if (prefix + str(n)) in retry)
+        if pending:
+            start = (day * 37) % len(pending)
+            pending = pending[start:] + pending[:start]
+        for n in dict.fromkeys(pending + sorted(rolls, reverse=True)):
             k = prefix + str(n)
             previous = old.get(k)
             if (
@@ -83,13 +119,22 @@ def reconcile(old, inventory, get, prior, day, full=False):
                 and n % 28 != day % 28
             ):
                 continue
+            if budget <= 0:
+                retry.setdefault(
+                    k,
+                    dict(
+                        state="renew validation" if valid(previous) else "discovered",
+                        failure="budget",
+                    ),
+                )
+                continue
+            budget -= 1
             try:
                 v = get(k)
                 require(valid(v) and v["id"] == k, "incomplete")
                 v["source_title"] = v["vote_description"]
                 if (
                     previous
-                    and previous["member_votes"]
                     and previous["vote_description"]
                     and previous["vote_description"].startswith(v["vote_description"])
                     and v["vote_description"]
@@ -98,7 +143,17 @@ def reconcile(old, inventory, get, prior, day, full=False):
                 if (
                     previous
                     and previous["bill"]["ai_summary"]
-                    and previous["vote_description"] == v["vote_description"]
+                    and (
+                        previous["vote_description"] == v["vote_description"]
+                        or (
+                            v["bill"]["number"]
+                            and all(
+                                previous["bill"][field] == v["bill"][field]
+                                for field in ("type", "number")
+                            )
+                            and previous["question"] == v["question"]
+                        )
+                    )
                 ):
                     v["bill"]["ai_summary"] = previous["bill"]["ai_summary"]
                 rows[k] = v
@@ -125,7 +180,7 @@ def inventory_keys(c, s, inv, chambers):
     if "H" in chambers:
         result[f"{c}-{s}-H-"] = (
             sorted(set(inv["clerk"] or []) | set(inv["api"] or []))
-            if inv["clerk"] != None or inv["api"] != None
+            if inv["clerk"] is not None or inv["api"] is not None
             else None
         )
     if "S" in chambers:
@@ -250,8 +305,10 @@ def run(out, raw=None, refresh=True, now=None, source=Path(".")):
     results = {}
     if refresh:
         results["members"] = member_stage(out, c)
-    elif not (out / M).exists():
-        shutil.copyfile(M, out / M)
+    else:
+        if not (out / M).exists():
+            shutil.copyfile(M, out / M)
+        results["members"] = "captured"
     roster = load(out / M)["members"]
     if raw:
         cvc = ET.parse(raw / "cvc.xml").getroot()
@@ -265,7 +322,11 @@ def run(out, raw=None, refresh=True, now=None, source=Path(".")):
             True,
         )
     ids = mapping([load(M)["members"], roster], cvc)
-    if not meta or meta.get("number") != c:
+    if (
+        not isinstance(meta, dict)
+        or meta.get("number") != c
+        or not meta.get("sessions")
+    ):
         meta = load(FIX / "authenticated-current-congress.json")["congress"]
     active = sessions(meta, now) if meta["number"] == c else {}
     inventories = {}
@@ -277,6 +338,10 @@ def run(out, raw=None, refresh=True, now=None, source=Path(".")):
             selected.update(v["session"] for v in old.values() if v["congress"] == c)
     for s in ([1, 2] if raw else sorted(selected)):
         inv = load(raw / f"{s}.json") if raw else discover(c, s)
+        results[f"sources-{s}"] = {
+            name: len(inv[name]) if inv[name] is not None else None
+            for name in ("clerk", "api", "senate")
+        }
         atomic_write(out / f"inventory-{s}.json", inv)
         inventories.update(
             inventory_keys(
@@ -363,13 +428,32 @@ def run(out, raw=None, refresh=True, now=None, source=Path(".")):
 def main():
     out = Path("shadow/candidate")
     raw = Path("shadow/raw") if "--replay" in sys.argv else None
-    manifest = run(out, raw)
+    with tempfile.TemporaryDirectory() as snapshot:
+        if raw:
+            raw = shutil.copytree(raw, Path(snapshot) / "raw")
+        stage(out, raw)
+
+
+def stage(out, raw):
+    now = datetime.now(timezone.utc)
+    if raw:
+        # Replays stay anchored to the observation even after the next term begins.
+        now = datetime.fromisoformat(
+            load(raw / "observation.json")["at"].replace("Z", "+00:00")
+        )
+    reuse = "--captured-members" in sys.argv
+    if reuse:
+        require(raw and (raw / M).is_file(), "missing captured members")
+        out.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(raw / M, out / M)
+        require(not validate_members(load(out / M)["members"])["error_count"])
+    manifest = run(out, raw, refresh=not reuse, now=now)
     if raw:
         require(V in manifest["candidate"], "initial repair incomplete")
         second = Path("shadow/repeated")
         second.mkdir(exist_ok=True)
         shutil.copyfile(out / M, second / M)
-        repeat = run(second, raw, False, source=out)
+        repeat = run(second, raw, False, now=now, source=out)
         require(
             repeat["candidate"] == manifest["candidate"], "non-idempotent candidate"
         )

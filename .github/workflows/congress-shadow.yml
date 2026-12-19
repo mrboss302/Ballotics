@@ -19,3 +19,22 @@ jobs:
           python-version: '3.11'
       - run: pip install requests
       - run: python -m unittest -v
+      - name: Verify official member history and inventory
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: |
+          mkdir -p shadow
+          python - <<'PY' >shadow/authenticated.jsonl
+          from congress_sources import corroborate, inventory, Path, json
+          root=Path("shadow")
+          corroborate(root)
+          for session in [1,2]:
+              rolls=inventory(119,session,True)
+              if not rolls:raise ValueError("missing API inventory")
+              (root/f"api-{session}.json").write_text(json.dumps(rolls))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identity-check
+          path: shadow/
+          retention-days: 60

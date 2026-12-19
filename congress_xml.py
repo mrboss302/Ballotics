@@ -151,6 +151,9 @@ def parse(data, key, mapping, roster):
         rows = root.findall("members/member")
     require(question and result and rows, "incomplete detail")
     require(house or len(m.findall("count")) == 1)
+    require(
+        len(root.findall("vote-data" if house else "members")) == 1, "ballot container"
+    )
     require(not house or len(m.findall("vote-totals")) == 1)
     require(
         1789 + 2 * (int(c) - 1) <= stamp.year <= 1791 + 2 * (int(c) - 1), "wrong date"

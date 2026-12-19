@@ -1,0 +1,7 @@
+# Restoration
+
+Record the pre-deployment master SHA and file hashes in the release receipt. Keep the old workflow and scripts together with the old data. The audited December 4 snapshot is reproducible but contains known faulty votes. Restoring it would reintroduce the defects. Prefer the most recent fully validated edition if one exists.
+
+Before pushing, discard a failed staging checkout. It has no effect on the origin. After publication, pause the scheduled writer with owner approval and review intervening commits. In a clean branch based on the current head, revert the publication commit with `git revert --no-commit <data-sha>`. Revert the corresponding code/workflow commit too if reverting the importer. Resolve conflicts explicitly and preserve unrelated changes. Restore or remove congress-retry.json according to the selected edition. Confirm both endpoints against the saved checksums, run the matching tests and submit one reviewed restoration commit. Use an ordinary fast-forward push after approval. Verify the hosted bytes after cache propagation and inspect the next job before resuming normal operation.
+
+The local transaction regression creates an isolated Git repository, rejects stale heads and corrupted input, commits a staged revision, reverts it and verifies byte equality. The interrupted-write regression injects an atomic replacement failure. No production rollback was performed.

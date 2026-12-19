@@ -343,3 +343,97 @@ class Publication(unittest.TestCase):
                 self.assertEqual(before, digest(V))
             finally:
                 os.chdir(old)
+
+
+class Pipeline(unittest.TestCase):
+    def test_bounded_queue(self):
+        calls = []
+
+        def unavailable(k):
+            calls.append(k)
+            raise requests.Timeout
+
+        inventory = {"119-2-H-": list(range(1, 141))}
+        _, pending, _ = reconcile({}, inventory, unavailable, {}, 0)
+        self.assertEqual(len(calls), 80)
+        self.assertEqual(len(pending), 140)
+        reconcile({}, inventory, unavailable, pending, 1)
+        self.assertGreater(len(set(calls)), 80)
+
+    def test_outages_and_transition(self):
+        from congress_release import run
+
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            shutil.copyfile(M, base / M)
+            old = record()
+            atomic_write(
+                base / V,
+                {
+                    "metadata": {"version": 2, "congress": 119, "session": 2},
+                    "votes": [old],
+                    "errors": [],
+                },
+            )
+            for failed in ("H", "S"):
+                c = 120
+                # Controlled synthetic year and ID reset for a fresh term.
+                calendar = dict(
+                    number=c,
+                    sessions=[
+                        dict(chamber=x, number=1, startDate="2027-01-03")
+                        for x in ("House", "Senate")
+                    ],
+                )
+
+                def get(url, reader, key, *args):
+                    if key == "sessions":
+                        return calendar
+                    if key == "cvc":
+                        return None
+                    if "-S-" in key:
+                        return reader(
+                            fixture(162, "S")
+                            .replace(b"<congress>119", b"<congress>120")
+                            .replace(b"<session>2", b"<session>1")
+                            .replace(b"2026", b"2027")
+                        )
+                    return reader(
+                        fixture(1, s=1)
+                        .replace(b"<congress>119", b"<congress>120")
+                        .replace(b"2025", b"2027")
+                    )
+
+                index = dict(
+                    clerk=None if failed == "H" else [1],
+                    api=None,
+                    senate=None if failed == "S" else [162],
+                )
+                target = base / failed
+                with patch("congress_release.fetch", side_effect=get), patch(
+                    "congress_release.discover", return_value=index
+                ), patch("congress_release.evidence", side_effect=ValueError):
+                    manifest = run(
+                        target,
+                        now=datetime.fromisoformat("2027-01-03T17:00:00+00:00"),
+                        source=base,
+                    )
+                self.assertIn("held", manifest["results"]["members"])
+                self.assertEqual(manifest["results"]["derived"], "ValueError")
+                data = unique(load(target / V)["votes"])
+                self.assertEqual(old, data[old["id"]])
+                self.assertIn("120-1-S-162" if failed == "H" else "120-1-H-1", data)
+                self.assertEqual(len(data), 2)
+
+    def test_failed_refresh_is_durable(self):
+        old = record(162, "S")
+        rows, retry, _ = reconcile(
+            {old["id"]: old}, {"119-2-S-": [162]}, lambda k: None, {}, 1
+        )
+        self.assertEqual(retry[old["id"]]["state"], "renew validation")
+        self.assertEqual(rows[old["id"]], old)
+        self.assertFalse(
+            reconcile(rows, {"119-2-S-": [162]}, lambda k: record(162, "S"), retry, 2)[
+                1
+            ]
+        )

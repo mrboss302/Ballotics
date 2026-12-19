@@ -1,0 +1,24 @@
+{
+  "commit": "7329b3f91a23fb52d05503c89866179360219db7",
+  "ref": "master",
+  "files": {
+    "latest-members.json": "2ff8dded8410eb2b191838e6845745ba6dd595a9f568cae321b857dacf726a20",
+    "latest-votes.json": "4169c11b5a0f4acaf05a7ead29cecbff031b8214f72de96cfeb574c9d15a3a58",
+    "cb_2024_us_cd119_5m.json": "ef1cb8d92c1359defca5624db21012eeb25aef95585ba0c6eea6a3ffa508e11c",
+    "US_HistStateTerr_Gen05.json": "9455ea39db4490497bad7f64b514d550166833f583b224dc727a2fb42ce42fbc",
+    ".github/workflows/update.yml": "558c2c0dc2b9cb9bc08dfaa6c1208ea1469fb72231cd5f6d52487dc582589fcf",
+    ".github/workflows/test-elections.yml": "2f94fa2c5b6f9dd3159a1bb48323e665cc95def4e8e3712715a3570cd2f52767"
+  },
+  "worktree": "clean before edits",
+  "workflows": {
+    "update.yml": {
+      "run_id": 50495843331,
+      "job_id": 155808318120,
+      "votes": "success",
+      "members": "failure",
+      "commit": "skipped",
+      "reason": "Primary roster has unexpected missing Bioguide IDs"
+    },
+    "test-elections.yml": "workflow_dispatch"
+  }
+}
