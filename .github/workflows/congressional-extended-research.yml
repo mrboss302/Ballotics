@@ -1,0 +1,29 @@
+name: Congressional extended qualification research
+on:
+  push:
+    branches: [research/congressional-data-qualification-live]
+    paths:
+      - '.github/workflows/congressional-extended-research.yml'
+      - 'Labs/CongressionalDataQualification/extended_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observation:
+    if: github.ref == 'refs/heads/research/congressional-data-qualification-live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Historical coverage, relationships, and bounded live observation
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 Labs/CongressionalDataQualification/extended_probe.py --output "${RUNNER_TEMP}/congress-extended"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: congress-extended-qualification
+          path: ${{ runner.temp }}/congress-extended/
+          retention-days: 14
