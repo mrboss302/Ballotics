@@ -1,0 +1,44 @@
+test_duplicate_members (test_congress.Identity.test_duplicate_members) ... ok
+test_history (test_congress.Identity.test_history) ... ok
+test_qualified_vacancy (test_congress.Identity.test_qualified_vacancy) ... ok
+test_bounded_queue (test_congress.Pipeline.test_bounded_queue) ... ok
+test_failed_refresh_is_durable (test_congress.Pipeline.test_failed_refresh_is_durable) ... ok
+test_outages_and_transition (test_congress.Pipeline.test_outages_and_transition) ... ok
+test_interrupted (test_congress.Publication.test_interrupted) ... ok
+test_transaction (test_congress.Publication.test_transaction) ... ok
+test_backoff (test_congress.Recovery.test_backoff) ... {"source": "test.example", "record": "test", "attempt": 1, "http": null, "reason": "Timeout", "outcome": "retry"}
+{"source": "test.example", "record": "test", "attempt": 2, "http": null, "reason": "ConnectionError", "outcome": "retry"}
+{"source": "test.example", "record": "test", "attempt": 3, "http": 200, "reason": "JSONDecodeError", "outcome": "deferred"}
+ok
+test_gap_failure_and_retry (test_congress.Recovery.test_gap_failure_and_retry) ... ok
+test_inventory (test_congress.Recovery.test_inventory) ... ok
+test_isolation (test_congress.Recovery.test_isolation) ... ok
+test_member_failure (test_congress.Recovery.test_member_failure) ... ok
+test_partial_pagination (test_congress.Recovery.test_partial_pagination) ... {"source": "api.congress.gov", "record": "119-2-page-1", "attempt": 1, "outcome": "validated"}
+{"source": "api.congress.gov", "record": "119-2-page-2", "attempt": 1, "http": 200, "reason": "ValueError", "outcome": "retry"}
+{"source": "api.congress.gov", "record": "119-2-page-2", "attempt": 2, "http": 200, "reason": "ValueError", "outcome": "retry"}
+{"source": "api.congress.gov", "record": "119-2-page-2", "attempt": 3, "http": 200, "reason": "ValueError", "outcome": "deferred"}
+ok
+test_noon (test_congress.Transition.test_noon) ... ok
+test_occupancy (test_congress.Transition.test_occupancy) ... ok
+test_roll_reset (test_congress.Transition.test_roll_reset) ... ok
+test_session_dates (test_congress.Transition.test_session_dates) ... ok
+test_aye_no (test_congress.XML.test_aye_no) ... ok
+test_incomplete_and_duplicates (test_congress.XML.test_incomplete_and_duplicates) ... ok
+test_kiley (test_congress.XML.test_kiley) ... ok
+test_legacy_shape (test_congress.XML.test_legacy_shape) ... ok
+test_missing_is_not_empty (test_congress.XML.test_missing_is_not_empty) ... ok
+test_opening_quorum_service_exception (test_congress.XML.test_opening_quorum_service_exception) ... ok
+test_order (test_congress.XML.test_order) ... ok
+test_overall_not_party (test_congress.XML.test_overall_not_party) ... ok
+test_recovered (test_congress.XML.test_recovered) ... ok
+test_speaker_and_quorum (test_congress.XML.test_speaker_and_quorum) ... ok
+test_special_senate (test_congress.XML.test_special_senate) ... ok
+test_vp (test_congress.XML.test_vp) ... ok
+test_wrong_roll (test_congress.XML.test_wrong_roll) ... ok
+test_current_portrait_links_are_parsed_as_leadership (test_members_scraper.SenateLeadershipParsingTests.test_current_portrait_links_are_parsed_as_leadership) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.728s
+
+OK

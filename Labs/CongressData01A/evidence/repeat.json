@@ -1,0 +1,8 @@
+{
+  "identical": true,
+  "checksums": {
+    "latest-members.json": "a65ac4873b2a1ca3503db3cdfa3eec864025030501d44ee7e2e25dd394027c09",
+    "latest-votes.json": "610587823f208dc478691feac94bdec7c07602c22c539a6e0b1c4a88c6f7a043",
+    "congress-retry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  }
+}

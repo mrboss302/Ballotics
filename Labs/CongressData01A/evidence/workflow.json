@@ -1,0 +1,31 @@
+{
+  "tested_commit": "14fa1c0ca15bb3ef2c06d5bfbbc709d94e670c00",
+  "run": 50504360385,
+  "conclusion": "success",
+  "artifact": 17316441664,
+  "archive_sha256": "aa3f61ed16f76cb25e5262aa0be3ef48658ffb38dc322b294cb0804c79f2e896",
+  "tests": 32,
+  "failed": 0,
+  "repeat_equal": true,
+  "rollback_tree_diff": false,
+  "local_vs_runner": {
+    "vote_record_differences": 0,
+    "member_maps_equal": true,
+    "ledger_equal": true
+  },
+  "checksums": {
+    "inventory-1.json": "baf8ea3a0d2b78747a140c200ada393996107fa6b3375b557cc7a4923fb1f9c9",
+    "outcomes.json": "c851de8bc16799097922bab33e4d1755bb0af3fc9aa7ac9884917676430436e7",
+    "latest-votes.json": "610587823f208dc478691feac94bdec7c07602c22c539a6e0b1c4a88c6f7a043",
+    "congress-retry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "fields.json": "bd73ff7e7a5d333ebaebaa5577614f9edb92a88c502afa5b77a6d43391b8c128",
+    "latest-members.json": "a65ac4873b2a1ca3503db3cdfa3eec864025030501d44ee7e2e25dd394027c09",
+    "manifest.json": "740732cd9a4807494eb33433a48ff388e5e722d2e27ebaac4ab99c5feb8dc781",
+    "repeat.json": "0503ff436ee02c65df2b2e515707ccae493188bb1997a4d53f411d6fb9879aea",
+    "verification.json": "4680233a0654d8da90caa9e86a03b5bdf118568fb13bd6bc0fbc7fd1313b7465",
+    "unresolved.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "votes.json": "341a844cc192a6c39f8cf57b58a087c7c923f3f5856d3d3b46db98ba470de50c",
+    "inventory-2.json": "be3a5532f3639c3b62c9650995babf304fcca9d4e6b17d5dd5488cca8cce6437",
+    "recovery.json": "e1a809acd1cc3ddaa51a3a315dab761a2cbd1ecc8c5b279acc93d64e0e9df762"
+  }
+}

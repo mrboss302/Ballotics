@@ -1,0 +1,43 @@
+{
+  "119-1-H": {
+    "inventory": 362,
+    "votes": 362,
+    "ballots": 156713,
+    "retained": 0,
+    "aggregate_fields": 0,
+    "aggregate_votes": 0,
+    "restored_questions": 0,
+    "missing": []
+  },
+  "119-1-S": {
+    "inventory": 659,
+    "votes": 659,
+    "ballots": 65891,
+    "retained": 0,
+    "aggregate_fields": 0,
+    "aggregate_votes": 0,
+    "restored_questions": 0,
+    "missing": []
+  },
+  "119-2-H": {
+    "inventory": 380,
+    "votes": 380,
+    "ballots": 164061,
+    "retained": 339,
+    "aggregate_fields": 879,
+    "aggregate_votes": 339,
+    "restored_questions": 339,
+    "missing": []
+  },
+  "119-2-S": {
+    "inventory": 328,
+    "votes": 328,
+    "ballots": 32797,
+    "retained": 293,
+    "aggregate_fields": 6,
+    "aggregate_votes": 2,
+    "restored_questions": 4,
+    "missing": []
+  },
+  "position_changes": []
+}

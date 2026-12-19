@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "latest-members.json": "2ff8dded8410eb2b191838e6845745ba6dd595a9f568cae321b857dacf726a20",
+    "latest-votes.json": "4169c11b5a0f4acaf05a7ead29cecbff031b8214f72de96cfeb574c9d15a3a58"
+  },
+  "candidate": {
+    "latest-members.json": "a65ac4873b2a1ca3503db3cdfa3eec864025030501d44ee7e2e25dd394027c09",
+    "latest-votes.json": "610587823f208dc478691feac94bdec7c07602c22c539a6e0b1c4a88c6f7a043",
+    "congress-retry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "results": {
+    "members": "validated",
+    "sources-1": {
+      "clerk": 362,
+      "api": 362,
+      "senate": 659
+    },
+    "sources-2": {
+      "clerk": 380,
+      "api": 380,
+      "senate": 328
+    },
+    "119-1-H-": {
+      "changed": 362,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-1-S-": {
+      "changed": 659,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-2-H-": {
+      "changed": 380,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-2-S-": {
+      "changed": 328,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "votes": "validated"
+  }
+}

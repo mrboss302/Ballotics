@@ -1,0 +1,12 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+['congress-retry.json', 'latest-members.json', 'latest-votes.json']
+congress-retry.json
+latest-members.json
+latest-votes.json
+[research/congress-data-0.1a 81f5bb2] Revert "Simulate release"
+ Date: Sat Dec 19 10:21:50 2026 -0500
+ 3 files changed, 199778 insertions(+), 796 deletions(-)
+ delete mode 100644 congress-retry.json
+2ff8dded8410eb2b191838e6845745ba6dd595a9f568cae321b857dacf726a20  latest-members.json
+4169c11b5a0f4acaf05a7ead29cecbff031b8214f72de96cfeb574c9d15a3a58  latest-votes.json

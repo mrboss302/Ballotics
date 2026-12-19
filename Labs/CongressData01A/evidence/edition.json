@@ -1,0 +1,25 @@
+{
+  "congress": 119,
+  "coverage": "observed inventories",
+  "files": {
+    "US_HistStateTerr_Gen05.json": "9455ea39db4490497bad7f64b514d550166833f583b224dc727a2fb42ce42fbc",
+    "cb_2024_us_cd119_5m.json": "ef1cb8d92c1359defca5624db21012eeb25aef95585ba0c6eea6a3ffa508e11c",
+    "congress-retry.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "crosswalk.json": "ddeb115379297d024be35a27be8dcbfa9bde8e790bfb993e02386d4fc5d131ed",
+    "fields.json": "bd73ff7e7a5d333ebaebaa5577614f9edb92a88c502afa5b77a6d43391b8c128",
+    "history.json": "3ad90ed11ad86bc56299788eb99ebf794f19a4035f7b4f694f77cb468ae746ab",
+    "inventory-1.json": "baf8ea3a0d2b78747a140c200ada393996107fa6b3375b557cc7a4923fb1f9c9",
+    "inventory-2.json": "be3a5532f3639c3b62c9650995babf304fcca9d4e6b17d5dd5488cca8cce6437",
+    "latest-members.json": "a65ac4873b2a1ca3503db3cdfa3eec864025030501d44ee7e2e25dd394027c09",
+    "latest-votes.json": "610587823f208dc478691feac94bdec7c07602c22c539a6e0b1c4a88c6f7a043",
+    "manifest.json": "740732cd9a4807494eb33433a48ff388e5e722d2e27ebaac4ab99c5feb8dc781",
+    "outcomes.json": "c851de8bc16799097922bab33e4d1755bb0af3fc9aa7ac9884917676430436e7",
+    "prior-members.json": "2ff8dded8410eb2b191838e6845745ba6dd595a9f568cae321b857dacf726a20",
+    "prior-votes.json": "4169c11b5a0f4acaf05a7ead29cecbff031b8214f72de96cfeb574c9d15a3a58",
+    "recovery.json": "e1a809acd1cc3ddaa51a3a315dab761a2cbd1ecc8c5b279acc93d64e0e9df762",
+    "unresolved.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "verification.json": "4680233a0654d8da90caa9e86a03b5bdf118568fb13bd6bc0fbc7fd1313b7465",
+    "votes.json": "341a844cc192a6c39f8cf57b58a087c7c923f3f5856d3d3b46db98ba470de50c"
+  },
+  "status": "unsigned candidate"
+}

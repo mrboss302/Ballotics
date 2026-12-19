@@ -1,0 +1,42 @@
+{
+  "results": {
+    "members": "captured",
+    "sources-1": {
+      "clerk": 362,
+      "api": 362,
+      "senate": 659
+    },
+    "sources-2": {
+      "clerk": 380,
+      "api": 380,
+      "senate": 328
+    },
+    "119-1-H-": {
+      "changed": 362,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-1-S-": {
+      "changed": 659,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-2-H-": {
+      "changed": 380,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "119-2-S-": {
+      "changed": 328,
+      "failed": [],
+      "retained_outside_index": []
+    },
+    "votes": "validated"
+  },
+  "joins": {
+    "current": 412561,
+    "former": 6901
+  },
+  "validated": 1729,
+  "total": 1729
+}
