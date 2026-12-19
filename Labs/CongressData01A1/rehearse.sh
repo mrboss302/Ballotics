@@ -3,11 +3,14 @@ set -euo pipefail
 root=$PWD
 tmp=$(mktemp -d)
 git init --bare -q -b master "$tmp/origin"
-git clone --quiet --no-local "$root" "$tmp/release"
+git init -q -b master "$tmp/release"
+git archive HEAD | tar -x -C "$tmp/release"
 cd "$tmp/release"
-git remote set-url origin "$tmp/origin"
+git remote add origin "$tmp/origin"
 git config user.name Shadow
 git config user.email test@example.org
+git add .
+git commit -qm "Production snapshot with reviewed importer"
 git push -q origin HEAD:master
 mkdir shadow
 cp -R "$root/retained/shadow/raw" shadow/

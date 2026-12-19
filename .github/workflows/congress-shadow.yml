@@ -2,7 +2,7 @@ name: Congress 0.1A.1 closeout
 on:
   push:
     branches: [research/congress-data-0.1a.1]
-    paths: ['*.py', '.github/workflows/congress-shadow.yml', 'Labs/CongressData01A/fixtures/**']
+    paths: ['Labs/CongressData01A1/rehearse.sh', 'congress_job.sh', '*.py', '.github/workflows/congress-shadow.yml', 'Labs/CongressData01A/fixtures/**']
 permissions:
   contents: read
   actions: read
