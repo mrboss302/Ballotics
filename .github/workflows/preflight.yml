@@ -45,4 +45,7 @@ jobs:
           assert load(b/'manifest.json')['results']['members']=='validated'
           assert load(a/M)['members']==load(b/M)['members']
           assert x==y and not load(b/STATE) and not load(b/'unresolved.json')
-          PY
+          old,new=Path('reviewed/retained/shadow/raw'),Path('shadow/raw')
+          diff=[p.name for p in old.iterdir() if p.is_file() and p.name!='observation.json' and digest(p)!=digest(new/p.name)]
+          print('raw differences',sorted(diff))
+          assert not diff
