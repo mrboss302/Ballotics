@@ -40,3 +40,5 @@ jobs:
             closeout-results/
             closeout-editions/119/*/edition.json
             rehearsal.log
+            retained/shadow/raw/
+            retained/shadow/candidate/latest-members.json
