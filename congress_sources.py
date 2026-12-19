@@ -108,14 +108,19 @@ def capture(root):
     (root/'cvc.xml').write_bytes(fetch(CVC,xml,'cvc'))
     meta=fetch(API+'congress/current?format=json',lambda b:json.loads(b)['congress'],'sessions',True)
     (root/'sessions.json').write_text(json.dumps(meta))
-    for s in (1,2):
+    for s in (2,1):
         inv=discover(119,s)
         (root/f'{s}.json').write_text(json.dumps(inv))
+        require(inv['api'] is not None and inv['clerk'] is not None and inv['senate'] is not None, 'incomplete shadow inventory')
         def download(item):
             h,n=item
             key=f'119-{s}-{h}-{n}'
+            dest=root/(key+'.xml')
+            if dest.exists() and n not in (162,163,327,max(inv['senate'] if h=='S' else inv['clerk'])):return
             body=fetch(url(119,s,h,n),xml,key)
-            if body:(root/(key+'.xml')).write_bytes(body)
-        with ThreadPoolExecutor(5) as pool:
-            list(pool.map(download,[('S',n) for n in inv['senate'] or []]+[('H',n) for n in sorted(set(inv['clerk'] or [])|set(inv['api'] or []))]))
+            if body:dest.write_bytes(body)
+            if h=='S': time.sleep(.65)
+        for n in inv['senate']:download(('S',n))
+        with ThreadPoolExecutor(3) as pool:
+            list(pool.map(download,[('H',n) for n in sorted(set(inv['clerk'])|set(inv['api']))]))
 if __name__=='__main__':capture(Path('shadow/raw'))
