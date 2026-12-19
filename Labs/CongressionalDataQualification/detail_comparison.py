@@ -84,7 +84,8 @@ def party_totals(detail):
     result={}
     for row in rows:
         party=row.get('party',{})
-        name=norm(party.get('name') if isinstance(party,dict) else party)
+        name=norm((party.get('name') or party.get('type')) if isinstance(party,dict) else party) or norm(row.get('voteParty'))
+        name={'r':'republican','d':'democratic','i':'independent'}.get(name,name)
         if not name:continue
         result[name]={k:number(row.get(tag)) for k,tag in API_COUNTS.items()}
     return result
@@ -104,7 +105,10 @@ def compare(congress,session,roll,xml,xml_rows,api,api_rows,member_complete,xml_
     check('legislation',xml['legis-num'],f"{api.get('legislationType','')} {api.get('legislationNumber','')}".strip(),lambda x:re.sub(r'[^a-z0-9]','',norm(x)))
     check('amendment_number',xml['amendment-num'],api.get('amendmentNumber'),norm)
     check('amendment_author',xml['amendment-author'],api.get('amendmentAuthor'),norm)
-    check('start_date_time',xml['date'],api.get('startDate'))
+    def date_semantic(value):
+        try:return datetime.fromisoformat(value).isoformat()
+        except (TypeError,ValueError):return value
+    check('start_date_time',xml['date'],api.get('startDate'),date_semantic)
     party=party_totals(api)
     if party:
         overall={k:sum(v[k] for v in party.values()) if all(v[k] is not None for v in party.values()) else None for k in COUNTS}
@@ -112,7 +116,7 @@ def compare(congress,session,roll,xml,xml_rows,api,api_rows,member_complete,xml_
         for p in sorted(set(xml['party_totals'])|set(party)):
             check('party_total.'+p,xml['party_totals'].get(p),party.get(p))
     else:diffs.append({'field':'party_totals_missing','clerk':xml['party_totals'],'api':None})
-    raw_api=[{'id':identity(x.get('bioguideId')),'name':' '.join([str(x.get('firstName','')),str(x.get('lastName',''))]).strip(),'party':x.get('voteParty'),'state':x.get('voteState'),'vote':x.get('voteCast')} for x in api_rows]
+    raw_api=[{'id':identity(x.get('bioguideId') or x.get('bioguideID')),'name':' '.join([str(x.get('firstName','')),str(x.get('lastName',''))]).strip(),'party':x.get('voteParty'),'state':x.get('voteState'),'vote':x.get('voteCast')} for x in api_rows]
     unresolved=[]
     def keyed(rows,source):
         result={}
@@ -137,7 +141,7 @@ def compare(congress,session,roll,xml,xml_rows,api,api_rows,member_complete,xml_
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--congress',type=int,required=True);parser.add_argument('--session',type=int,required=True);parser.add_argument('--delay',type=float,default=1.1);parser.add_argument('--budget',type=int,default=2600);args=parser.parse_args()
-    c,s=args.congress,args.session; args.output.mkdir(parents=True,exist_ok=True);capture=Capture(args.output,args.delay,args.budget);results=[];errors=[];stats=Counter();fields=Counter()
+    c,s=args.congress,args.session; args.output.mkdir(parents=True,exist_ok=True);capture=Capture(args.output,args.delay,args.budget);errors=[];stats=Counter();fields=Counter()
     try:
         clerk,ck_ok,ck_count=clerk_index(capture,c,s)
         listed,api_ok,api_count=capture.list(f'house-vote/{c}/{s}','houseRollCallVotes')
@@ -161,7 +165,7 @@ def main():
             result=compare(c,s,roll,xml,xml_rows,detail,members,complete,xml_url)
             stats['compared']+=1;stats['clerk_ballots']+=len(xml_rows);stats['api_ballots']+=len(members);stats['member_complete']+=complete
             stats['votes_with_differences']+=bool(result['differences']);stats['unresolved']+=len(result['unresolved'])
-            fields.update(d['field'] for d in result['differences']);results.append(result)
+            fields.update(d['field'] for d in result['differences'])
             with (args.output/'comparisons.jsonl').open('a') as f:f.write(json.dumps(result)+'\n')
             if stats['compared']%50==0:print('PROGRESS',c,s,stats['compared'],len(common),flush=True)
     finally:
