@@ -1,0 +1,14 @@
+../Ballotics-4.0/Alpha-0.1B/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 4] f5345d33ac0918b180f5c1562c56856762be3cea dirty=       0
+../Ballotics-4.0/Alpha-0.1C.1/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 2] 580097950211667675a53d9c7af5fbd34ebdef07 dirty=       0
+../Ballotics-4.0/Alpha-0.1C/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 2] 5681e75951804185b0ee904b64c4d619fa3d90dc dirty=       0
+../Ballotics-4.0/Alpha-0.1D.1/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 1] 20f0558176e219fc7cd703d7423a13d2b30ad5a5 dirty=       0
+../Ballotics-4.0/Alpha-0.1D/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 2] a50268adfe30793b5d34eaaa7d39d50fc9b9a064 dirty=       0
+../Ballotics-4.0/Alpha-0.1E.1/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 1] 116a1ed833c262b27d73c2d55197ae0e1f0f5acb dirty=       0
+../Ballotics-4.0/Alpha-0.1E/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 3] 695b348d0543fbfd47a6e25a5dabfd052934e982 dirty=       1
+../Ballotics-4.0/Alpha-0.2/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 1] 6eda99b9a600e15a956f2d257f4f0b280cfc293e dirty=       1
+../Ballotics-4.0/Alpha-0.2A-Closeout/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 1] a6c97d5aea1202e265e241aea398f6e2985a8ea2 dirty=       0
+../Ballotics-4.0/Alpha-0.2A/.git ## development/ballotics-4.0...origin/development/ballotics-4.0 [ahead 2] 540f57df840c099944819c58c2eb4a6b853df478 dirty=       0
+../Ballotics-4.0/Alpha-0.3A.1/.git ## HEAD (no branch) 13d5178da832fbf82898ce38f432abbf8752dc68 dirty=       0
+../Ballotics-4.0/Alpha-0.3A/.git ## HEAD (no branch) 8bc496fdf4e7a17e663af969ae54960d1b9cf383 dirty=       1
+../Ballotics-4.0/Alpha-0.3B/.git ## HEAD (no branch) 656b148188228f9c3a8501dc7ea33bfe38d6187d dirty=       0
+../Ballotics-4.0/Alpha-0.3C/.git ## HEAD (no branch) 98a913b0c83ddecc2c8283046ee3a556d1c59cc1 dirty=       0

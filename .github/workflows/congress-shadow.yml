@@ -1,7 +1,7 @@
-name: Congress 0.1A shadow
+name: Congress 0.1A.1 closeout
 on:
   push:
-    branches: [research/congress-data-0.1a]
+    branches: [research/congress-data-0.1a.1]
     paths: ['*.py', '.github/workflows/congress-shadow.yml', 'Labs/CongressData01A/fixtures/**']
 permissions:
   contents: read
@@ -21,11 +21,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: congress-01a
-          run-id: 50502360383
+          run-id: 50504360385
           github-token: ${{ github.token }}
-          path: shadow
+          path: retained
       - run: |
-          mv shadow/requests.jsonl shadow/resumed.jsonl
+          mkdir shadow
+          cp -R retained/shadow/raw shadow/
           cp Labs/CongressData01A/fixtures/345.xml shadow/raw/119-1-S-345.xml
           python -m unittest -v >shadow/tests.log 2>&1
       - run: mkdir -p shadow && python congress_sources.py >shadow/requests.jsonl
@@ -36,6 +37,14 @@ jobs:
           python scraper.py --replay >shadow/replay.log
           python verify_congress.py
           python archive_congress.py
+          python - <<'PY'
+          import json,pathlib
+          def read(p):return json.loads(pathlib.Path(p).read_text())
+          for f in ['votes','members']:
+              old,new=[read(d+'/latest-'+f+'.json')[f] for d in ['retained/shadow/candidate','shadow/candidate']]
+              print(f,"unchanged",old==new)
+              assert old==new
+          PY
           python - <<'PY'
           from congress_release import load
           from pathlib import Path
