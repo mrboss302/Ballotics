@@ -105,11 +105,21 @@ def capture(root):
     def xml(b):
         ET.fromstring(b)
         return b
-    (root/'cvc.xml').write_bytes(fetch(CVC,xml,'cvc'))
+    roster=fetch(CVC,xml,'cvc')
+    if roster:(root/'cvc.xml').write_bytes(roster)
     meta=fetch(API+'congress/current?format=json',lambda b:json.loads(b)['congress'],'sessions',True)
     (root/'sessions.json').write_text(json.dumps(meta))
+    history={}
+    for bio in 'C001078 G000551 G000578 G000590 G000596 L000578 S001207 T000489 W000823 A000383 G000359 S001157 C001127 G000594 S001193 M001190 R000595 V000137'.split():
+        def member(b):
+            m=json.loads(b)['member']
+            return {k:m.get(k) for k in ('bioguideId','currentMember','directOrderName','terms','partyHistory')}
+        history[bio]=fetch(API+f'member/{bio}?format=json',member,bio,True)
+    (root/'history.json').write_text(json.dumps(history))
     for s in (2,1):
         inv=discover(119,s)
+        previous=json.loads((root/f'{s}.json').read_text()) if (root/f'{s}.json').exists() else {}
+        if inv['senate'] is None:inv['senate']=previous.get('senate')
         (root/f'{s}.json').write_text(json.dumps(inv))
         require(inv['api'] is not None and inv['clerk'] is not None and inv['senate'] is not None, 'incomplete shadow inventory')
         def download(item):
@@ -119,8 +129,12 @@ def capture(root):
             if dest.exists() and n not in (162,163,327,max(inv['senate'] if h=='S' else inv['clerk'])):return
             body=fetch(url(119,s,h,n),xml,key)
             if body:dest.write_bytes(body)
-            if h=='S': time.sleep(.65)
-        for n in inv['senate']:download(('S',n))
+            if h=='S':
+                time.sleep(.8 if body else 90)
+                if not body:
+                    body=fetch(url(119,s,h,n),xml,key)
+                    if body:dest.write_bytes(body)
+        for n in sorted(inv['senate'],key=lambda n:(n not in (162,163),-n)):download(('S',n))
         with ThreadPoolExecutor(3) as pool:
             list(pool.map(download,[('H',n) for n in sorted(set(inv['clerk'])|set(inv['api']))]))
 if __name__=='__main__':capture(Path('shadow/raw'))
