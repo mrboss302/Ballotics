@@ -21,54 +21,22 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: congress-01a
-          run-id: 50504360385
+          run-id: 50507858341
           github-token: ${{ github.token }}
           path: retained
-      - run: |
-          mkdir shadow
-          cp -R retained/shadow/raw shadow/
-          cp Labs/CongressData01A/fixtures/345.xml shadow/raw/119-1-S-345.xml
-          python -m unittest -v >shadow/tests.log 2>&1
-      - run: mkdir -p shadow && python congress_sources.py >shadow/requests.jsonl
+      - run: python -m unittest -v
+      - name: Rehearse production bootstrap and scheduled publication against local origin
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
-      - name: Repair, replay, verify, archive and simulate publication
         run: |
-          python scraper.py --replay >shadow/replay.log
-          python verify_congress.py
-          python archive_congress.py
-          python - <<'PY'
-          import json,pathlib
-          def read(p):return json.loads(pathlib.Path(p).read_text())
-          for f in ['votes','members']:
-              old,new=[read(d+'/latest-'+f+'.json')[f] for d in ['retained/shadow/candidate','shadow/candidate']]
-              print(f,"unchanged",old==new)
-              assert old==new
-          PY
-          python - <<'PY'
-          from congress_release import load
-          from pathlib import Path
-          p=Path('shadow/candidate')
-          assert not load(p/'congress-retry.json')
-          assert not load(p/'unresolved.json')
-          assert load(p/'repeat.json')['identical']
-          for s in (1,2):
-              inv=load(p/f'inventory-{s}.json')
-              assert inv['api']==inv['clerk'] and inv['clerk']
-          PY
-          git config user.name Shadow
-          git config user.email shadow@example.org
-          python congress_publish.py "$GITHUB_SHA"
-          git commit -qm 'Simulated release in ephemeral checkout'
-          git revert --no-edit HEAD
-          git diff --exit-code "$GITHUB_SHA" HEAD
-          git rev-parse HEAD >shadow/rollback.txt
+          set -o pipefail
+          bash Labs/CongressData01A1/rehearse.sh 2>&1 | tee rehearsal.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: congress-01a
-          path: |
-            shadow/
-            !shadow/repeated/
-            editions/119/*/edition.json
+          name: congress-closeout
           retention-days: 60
+          path: |
+            closeout-results/
+            closeout-editions/119/*/edition.json
+            rehearsal.log
